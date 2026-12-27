@@ -159,10 +159,20 @@ function quarterCards(){
     </button>`
   }).join('')}</div>`
 }
+const goalUnits=[
+  ['%', 'Проценты (%)'], ['шт.', 'Штуки (шт.)'], ['часов', 'Часы'],
+  ['₽', 'Рубли (₽)'], ['км', 'Километры (км)'], ['раз', 'Повторения (раз)'],
+  ['книг', 'Книги'], ['занятий', 'Занятия']
+]
+const hourHint='Для полутора часов введите 1,5. Для 30 минут — 0,5.'
+const nouns=[['книга','книги','книг'],['город','города','городов'],['песня','песни','песен'],['занятие','занятия','занятий'],['курс','курса','курсов'],['день','дня','дней'],['раз','раза','раз'],['час','часа','часов','часы'],['штука','штуки','штук'],['тренировка','тренировки','тренировок']]
 function unit(g,n){
-  const nouns=[['книга','книги','книг'],['город','города','городов'],['песня','песни','песен'],['занятие','занятия','занятий'],['курс','курса','курсов'],['день','дня','дней'],['раз','раза','раз'],['час','часа','часов'],['тренировка','тренировки','тренировок']]
   const forms=nouns.find(list=>list.includes(g.unit))
-  return forms?plural(n,forms):g.unit
+  if(!forms)return g.unit
+  return Number.isInteger(n)?plural(n,forms):forms[1]
+}
+function quantity(g,n){
+  return num(n)+' '+unit(g,n)
 }
 const amount=(g,idx)=>`<span class="amt"><b>${num(val(g.actual,idx))}</b> <span>/</span> ${num(val(g.plan,idx))} ${h(unit(g,val(g.plan,idx)))}</span>`
 const progress=(g,idx)=>`<span class="gprog">${bar(percent(g,idx))}<b>${percent(g,idx)}%</b></span>`
@@ -350,23 +360,30 @@ function goalForm(g){
   const plan=g?[...g.plan]:quarters.map((_,i)=>idx===null?25:idx===i?100:0)
   const target=sum(plan)
   const mode=plan.filter(Boolean).length===1?String(plan.findIndex(Boolean)):!edit||String(distribute(target))===String(plan)?'year':'custom'
+  const currentUnit=g?.unit??'%'
+  const custom=!goalUnits.some(([value])=>value===currentUnit)
   dialog(edit?'Изменить цель':'Новая цель',`
     <div class="fields">
     <label>Название цели<input name="title" value="${h(g?.title)}" maxlength="120" placeholder="Например, пройти 3 курса" autofocus required></label>
     <div class="columns"><label>Сфера жизни<select name="area">${areaOptions(g?.area||areaFilter)}</select></label>
     <label>Период · ${db.year}<select name="mode">${[['year','Весь год'],...quarters.map((_,i)=>[String(i),qName(i)]),['custom','Свой план']].map(([id,t])=>`<option value="${id}" ${mode===id?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="columns"><label>Целевое значение${inputN('target',target,'required')}</label>
-    <label>Единица измерения<input name="unit" maxlength="18" value="${h(g?.unit??'%')}" placeholder="км, ₽, книг, %" list="units" required><datalist id="units">${['%','₽','км','часов','раз','книг','занятий','шт.'].map(x=>`<option value="${x}"></option>`).join('')}</datalist></label></div>
+    <label>Единица измерения<select name="unit">
+      ${goalUnits.map(([value,label])=>`<option value="${value}" ${value===currentUnit?'selected':''}>${label}</option>`).join('')}
+      <option value="" ${custom?'selected':''}>Своя единица…</option>
+    </select></label></div>
+    <label id="customUnit" ${custom?'':'hidden'}>Своя единица измерения<input name="customUnit" maxlength="18" value="${custom?h(currentUnit):''}" placeholder="Например, страниц" required ${custom?'':'disabled'}></label>
+    <small id="hourHint" class="muted" ${currentUnit==='часов'?'':'hidden'}>${hourHint}</small>
     <div class="alloc"><div class="topline"><b>План по кварталам</b><button class="textLink" type="button" data-act="equal">Распределить</button></div>
     <div class="parts">${plan.map((n,i)=>`<label>${qName(i)}${inputN('part',n)}</label>`).join('')}</div>
     <small id="allocation"></small></div>
     <label>Заметка <textarea name="notes" rows="2" placeholder="Зачем вам эта цель? Что поможет её достичь?" maxlength="4000">${h(g?.notes)}</textarea></label>
     </div>${footer(edit?'Сохранить':'Создать цель')}`,fd=>{
-    const title=fd.get('title').trim(),unit=fd.get('unit').trim(),target=parseNum(fd.get('target')),parts=numbers(modal,'part')
-    if(!title||!unit)return message('Заполните название цели и единицу измерения.')
+    const title=fd.get('title').trim(),unitName=(fd.get('unit')||fd.get('customUnit')||'').trim(),target=parseNum(fd.get('target')),parts=numbers(modal,'part')
+    if(!title||!unitName)return message('Заполните название цели и единицу измерения.')
     if(!Number.isFinite(target)||target<=0||parts.some(n=>!Number.isFinite(n)))return message('Укажите положительную цель и неотрицательные значения по кварталам.')
-    if(sum(parts)!==target)return message('Сумма по кварталам должна равняться '+num(target)+' '+unit+'.')
-    const values={title,unit,area:fd.get('area'),plan:parts,notes:fd.get('notes').trim(),demo:false}
+    if(sum(parts)!==target)return message('Сумма по кварталам должна равняться '+quantity({unit:unitName},target))
+    const values={title,unit:unitName,area:fd.get('area'),plan:parts,notes:fd.get('notes').trim(),demo:false}
     if(edit){Object.assign(g,values);planSync(g)}
     else yr().goals.unshift({id:uid(),actual:[0,0,0,0],...values})
     if(areaFilter&&areaFilter!==values.area)areaFilter=''
@@ -374,6 +391,12 @@ function goalForm(g){
     if(page==='quarters'&&!parts[q])q=parts.findIndex(n=>n>0)
     updated(edit?'Цель обновлена':'Цель добавлена')
   },act=>{if(act==='equal'){period.value='year';updatePlan();return true}})
+  const picker=$('[name=unit]',modal),other=$('[name=customUnit]',modal)
+  picker.onchange=()=>{
+    $('#customUnit',modal).hidden=other.disabled=!!picker.value
+    $('#hourHint',modal).hidden=picker.value!=='часов'
+    if(!picker.value)other.focus()
+  }
   const period=$('[name=mode]',modal),targetInput=$('[name=target]',modal),parts=$$('[name=part]',modal)
   function info(){
     const total=sum(numbers(modal,'part')),target=parseNum(targetInput.value),el=$('#allocation')
@@ -409,8 +432,8 @@ function record(g,idx){
   const initial=idx??(page==='quarters'?q:suggestedQ())
   const active=idx??(g.plan[initial]||g.actual[initial]?initial:g.plan.findIndex((v,i)=>v>g.actual[i]))
   dialog('Внести результат',goalSummary(g)+`
-    <p class="muted">Обновите итог за нужный квартал. Остальные значения можно оставить как есть.</p>
-    <div class="resultsInput"><div><span>Период</span><span>План</span><span>Факт, ${h(g.unit)}</span></div>
+    <p class="muted">Обновите итог за нужный квартал. Остальные значения можно оставить как есть.${g.unit==='часов'?' '+hourHint:''}</p>
+    <div class="resultsInput"><div><span>Период</span><span>План</span><span>Факт, ${h(g.unit==='часов'?'ч':g.unit)}</span></div>
     ${quarters.map((name,i)=>`<label><span>${qName(i)}</span><span>${num(g.plan[i])}</span>${inputN('actual',g.actual[i],`aria-label="Результат за ${qName(i)}" ${i===active?'autofocus':''}`)}</label>`).join('')}</div>
     <div class="topline annual"><b id="newTotal"></b><button type="button" class="textLink" data-act="finishGoal">${ico('CheckCheck',17)}Выполнить план</button></div>
     <label>Комментарий<input name="note" maxlength="280" placeholder="Что удалось сделать?"></label>
@@ -887,7 +910,7 @@ function planEditor(g,fact=false){
     const total=[numbers(modal,'planP'),numbers(modal,'planA')]
     const fmt=v=>Number.isFinite(v)?num(v):'—'
     $$('.planSums',modal).forEach((row,i)=>$$('b',row).forEach((b,j)=>b.textContent=fmt(sum(total[j].slice(3*i,3*i+3)))))
-    $('#planEditorTotal').textContent='За год — '+fmt(sum(total[1]))+' из '+fmt(sum(total[0]))+' '+g.unit
+    $('#planEditorTotal').textContent='За год — '+fmt(sum(total[1]))+' / '+fmt(sum(total[0]))+' '+unit(g,sum(total[0]))
     $('#error').hidden=true
   }
   $$('.planQuarter input',modal).forEach(f=>{f.onfocus=()=>f.select();f.oninput=totals})
@@ -1242,7 +1265,7 @@ function perHabitName(a){
   const g=findGoal(a.goal)
   return `<div class="perHabitName"><button class="perTitle" data-act="perHabitEdit" data-id="${h(a.id)}">${h(a.name)}</button>
     ${a.when?`<small>Когда ${h(a.when)}</small>`:''}
-    ${g?`<button class="perLinked" data-act="detail" data-id="${h(g.id)}">${ico('Target',14)}<span>${h(g.title)}${a.amount?' · +'+num(a.amount)+' '+h(g.unit):''}</span></button>`:''}</div>`
+    ${g?`<button class="perLinked" data-act="detail" data-id="${h(g.id)}">${ico('Target',14)}<span>${h(g.title)}${a.amount?' · +'+h(quantity(g,a.amount)):''}</span></button>`:''}</div>`
 }
 function perWeekRow(a,lo,hi,start,today){
   const seen=new Set(a.marks.map(m=>m.date)),m=perMetric(a,Math.max(lo,start),Math.min(hi,start+6))
@@ -1520,6 +1543,10 @@ function resultsPage(){
 }
 const rDay=(y,m,d)=>Date.UTC(y,m,d)/86400000
 const rFormat=(n,d=2)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d,useGrouping:'always'})
+function paceQuantity(g,n){
+  const displayed=n>0&&n<0.01?round(n):Math.round(n*100)/100
+  return quantity(g,displayed)
+}
 function paceInfo(g,now=new Date()){
   const months=planMonths(g),target=sum(months),actual=sum(g.actual)
   const day=rDay(now.getFullYear(),now.getMonth(),now.getDate())
@@ -1540,7 +1567,7 @@ function paceInfo(g,now=new Date()){
   const label={done:'Достигнута',late:'Срок прошёл',future:'Впереди',good:actual>due?'С опережением':'По плану',near:'Чуть позади',risk:'Под угрозой'}[status]
   const end=new Date(db.year,last+1,0).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
   const start=new Date(db.year,first,1).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})
-  const unitRate=(n)=>rFormat(n,n>0&&n<0.01?6:2)+' '+unit(g,n)
+  const unitRate=n=>paceQuantity(g,n)
   const pace=complete?'Выполнено':day<from?'С '+start:!left?'Осталось '+unitRate(missing):left<7?unitRate(missing)+' за '+left+' '+plural(left,['день','дня','дней']):unitRate(required)+'/нед.'
   let date=''
   if(complete)date='Цель уже достигнута'
@@ -1567,12 +1594,12 @@ function pacePage(){
   return `<div class="subhead"><h2>Темп на ${stamp.replace(' г.','')}</h2><button class="textLink" data-act="paceHelp">${ico('CircleHelp',17)}Как считаем</button></div>
   <div class="paceBanner"><b>По плану или быстрее · ${ok}</b><span>Требуют внимания · ${atRisk}</span><span>Ещё не начались · ${data.length-ok-atRisk}</span></div>
   <div class="card paceTable"><div class="paceRow paceHead"><span>Цель</span><span>План к дате</span><span>Факт</span><span>Нужный темп</span><span>Статус</span></div>
-  ${data.map(([g,p])=>`<button class="paceRow" data-act="paceDetail" data-id="${g.id}"><span class="rowLabel">${box(area(g.area))}<b>${h(g.title)}</b></span><span>${rFormat(p.due)} ${h(g.unit)}</span><b>${num(p.actual)} ${h(unit(g,p.actual))}</b><span>${h(p.pace)}</span><span class="paceTag ${p.status}">${p.label}</span></button>`).join('')}</div>
+  ${data.map(([g,p])=>`<button class="paceRow" data-act="paceDetail" data-id="${g.id}"><span class="rowLabel">${box(area(g.area))}<b>${h(g.title)}</b></span><span>${h(paceQuantity(g,p.due))}</span><b>${num(p.actual)} ${h(unit(g,p.actual))}</b><span>${h(p.pace)}</span><span class="paceTag ${p.status}">${p.label}</span></button>`).join('')}</div>
   <p class="explain">Выберите цель, чтобы увидеть прогноз и сравнить результаты с помесячным планом. Прогноз меняется при каждом новом результате.</p>`
 }
 function paceDetail(g){
   const p=paceInfo(g),a=planMonths(g),b=planMonths(g,true)
-  const leg=[['План к дате',rFormat(p.due)+' '+g.unit],['Сделано',num(p.actual)+' '+unit(g,p.actual)],['Нужный темп',p.pace],['Прогноз к сроку',p.estimate==null?'Пока нет данных':rFormat(p.estimate)+' '+g.unit]]
+  const leg=[['План к дате',paceQuantity(g,p.due)],['Сделано',num(p.actual)+' '+unit(g,p.actual)],['Нужный темп',p.pace],['Прогноз к сроку',p.estimate==null?'Пока нет данных':paceQuantity(g,p.estimate)]]
   const cap=Math.max(...a,...b,1)
   dialog('Прогноз и темп',goalSummary(g)+`
   <div class="paceFacts">${leg.map(([title,value])=>`<div><small>${title}</small><b>${h(value)}</b></div>`).join('')}</div>
@@ -1599,7 +1626,7 @@ function carryForm(){
   const options=yr().goals.filter(g=>percent(g)<100&&!carried(g)),to=db.year+1
   if(!options.length||to>2200)return
   dialog('Перенос на '+to+' год',`<p class="muted">Выберите незавершённые цели. Результаты ${db.year} года останутся в истории.</p>
-    <div class="carryList">${options.map(g=>`<label><input type="checkbox" name="goals" value="${g.id}"><span>${h(g.title)}<small>Осталось ${num(round(sum(g.plan)-sum(g.actual)))} ${h(g.unit)}</small></span></label>`).join('')}</div>
+    <div class="carryList">${options.map(g=>`<label><input type="checkbox" name="goals" value="${g.id}"><span>${h(g.title)}<small>Осталось ${h(quantity(g,round(sum(g.plan)-sum(g.actual))))}</small></span></label>`).join('')}</div>
     <label>План на новый год<select name="mode"><option value="left">Оставшийся объём</option><option value="full">Повторить исходный план</option></select></label>${footer('Перенести')}`,fd=>{
     const ids=fd.getAll('goals')
     if(!ids.length)return message('Выберите хотя бы одну цель.')

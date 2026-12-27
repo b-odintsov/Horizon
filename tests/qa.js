@@ -126,9 +126,58 @@ if(phase==='original'){
  await commit('restore snapshot')
  check((await current()).goals.length===8 && (await current()).logs.length>0 && !(await current()).personal,'seed check')
 }
+if(phase==='units'){
+  click('newGoal','header')
+  const picker=el('dialog select[name=unit]')
+  check(picker.options[picker.selectedIndex].value==='%', 'default unit')
+  const choices=Array.from(picker.options,o=>o.text)
+  check(choices.includes('Часы')&&choices.includes('Штуки (шт.)'),'unit choices '+choices.join(', '))
+  input('title','Посмотреть курс')
+  input('target','21')
+  change('dialog [name=unit]','часов')
+  check(!el('#hourHint').hidden,'hour hint missing')
+  await commit('hours')
+  click('record')
+  input('actual','1,5')
+  await commit('time watched')
+  click('detail')
+  check(el('dialog .history').textContent.includes('1,5 часа'),'fractional hours')
+  click('editGoal','dialog')
+  check(el('dialog [name=unit]').value==='часов','edit hours')
+  click('close','dialog')
+  click('newGoal','header')
+  input('title','Собрать комплект')
+  change('dialog [name=unit]','шт.')
+  input('target','12')
+  await commit('pieces')
+  click('newGoal','header')
+  input('title','Работа над макетом')
+  change('dialog [name=unit]','')
+  input('customUnit','листов')
+  await commit('custom unit')
+}
+if(phase==='unitsReopen'){
+  const [custom,pieces,hours]=(await current()).goals
+  check(custom.unit==='листов'&&pieces.unit==='шт.'&&hours.unit==='часов','stored units')
+  check(hours.actual[0]===1.5&&document.body.innerText.includes('21 час')&&document.body.innerText.includes('12 шт.'),'unit display after launch')
+  click('detail','',custom.id)
+  click('editGoal','dialog')
+  check(el('dialog [name=customUnit]').value==='листов'&&!el('dialog [name=customUnit]').disabled,'edit custom unit')
+  change('dialog [name=unit]','часов')
+  input('target','2,5')
+  await commit('change custom to hours')
+  check(document.body.innerText.includes('2,5 часа'),'edited unit')
+  await window.exportYear()
+}
 if(phase.startsWith('screen')){
  const page=phase.split('-')[1]
  if(['light','dark'].includes(page)){click('settings','aside');click('theme','dialog',page);click('close','dialog')}
+ else if(page==='hours'){
+   click('newGoal','header')
+   input('title','Посмотреть курс по фотографии')
+   input('target','20')
+   change('dialog [name=unit]','часов')
+ }
  else if(['pace','annual','compare'].includes(page)){click('nav','aside','results');click('resultView','',page)}
  else if(['settings','archives'].includes(page)){click('settings','aside');if(page==='archives')click('archives','dialog')}
  else click('nav','aside',page)

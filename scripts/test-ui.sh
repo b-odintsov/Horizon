@@ -15,7 +15,7 @@ exe="$run/fixture/$app/Contents/MacOS/Gorizont"
 # Replace only the executable bundle, leaving its SQLite data in place.
 mv "$run/fixture/$app" "$run/before.app"
 ditto "build/fixture/$app" "$run/fixture/$app"
-for phase in reopen saveAndQuit quitCheck steps personal yearly versions original; do
+for phase in reopen saveAndQuit quitCheck steps personal yearly versions original units unitsReopen; do
   "$exe" "$phase"
 done
 test -s "$run/fixture/report.pdf"

@@ -1,6 +1,15 @@
 const test=require('node:assert/strict')
 const api=require('./helper.cjs')('db,planISO,planDate,planShift,planWeek,planWeeks,planMonths,planSplit,planAggregate,planAdd,validatePlanning,planSync,planDetach,yr,planReviewTargets,planningPage,planReset,planStore,planApplyStep,planReminder,planCurrent')
 const {db,planISO,planDate,planShift,planWeek,planWeeks,planMonths,planSplit,planAggregate,planAdd,validatePlanning,planSync,planDetach,yr,planReviewTargets,planningPage,planReset,planStore,planApplyStep,planReminder,planCurrent}=api
+const {quantity,paceQuantity}=require('./helper.cjs')('quantity,paceQuantity')
+const hours={unit:'часов'}
+for (const [n,expected] of [[0,'0 часов'],[1,'1 час'],[2,'2 часа'],[5,'5 часов'],[11,'11 часов'],[21,'21 час'],[1.5,'1,5 часа'],[0.25,'0,25 часа']]){
+  test.equal(quantity(hours,n),expected)
+  test.equal(quantity({unit:'шт.'},n),n.toLocaleString('ru-RU')+' шт.')
+}
+test.equal(paceQuantity(hours,1.999),'2 часа')
+test.equal(paceQuantity(hours,5.001),'5 часов')
+test.equal(quantity({unit:'глав'},3),'3 глав')
 let checks=0
 for(let n=0;n<20000;n++){
   const amount=Math.round(Math.random()*1e8)/1e6
