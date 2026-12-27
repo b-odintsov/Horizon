@@ -1,0 +1,28 @@
+# Dependencies and generated files
+/node_modules/
+/build/
+*.app/
+*.dSYM/
+*.zip
+.DS_Store
+__pycache__/
+*.pyc
+/icon/swift-build/
+/icon/draw-icon
+/icon/Gorizont.iconset/
+/art/preview/
+
+# Local plans, backups and exports
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.gorizont
+*.pdf
+Данные*.json
+Исходный план*.json
+Архивы/
+.env
+.env.*

@@ -1,0 +1,190 @@
+/* Annual strategy */
+.perStrategy,.perHabits,.perBalance,.perStarter{min-width:0}
+.perBanner>div{max-width:38%;padding:20px 0}
+.perBanner h2{max-width:100%;font-size:clamp(23px,2.1vw,36px);line-height:1.16;overflow-wrap:anywhere;letter-spacing:-.043em}
+.perBanner .perEyebrow{text-transform:uppercase;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.07em;margin-bottom:12px;font-weight:770}
+.perBanner .textLink{margin-top:15px}
+.perWins,.perReflections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.perWin,.perReflections article,.perExample{padding:clamp(16px,1.6vw,24px)}
+.perWin{display:flex;align-items:flex-start;flex-direction:column;min-height:185px;gap:12px}
+.perWin .topline{width:100%}
+.perNumber,.perSymbol{color:color-mix(in srgb,var(--per-color) 75%,var(--ink));background:color-mix(in srgb,var(--per-color) 13%,var(--paper));display:inline-grid;place-items:center;width:37px;height:37px;border-radius:11px;flex-shrink:0}
+.perNumber{font-size:16px;font-weight:790;letter-spacing:-.02em}
+.perWinTitle,.perTitle{font-size:17px;font-weight:720;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere;line-height:1.35;max-width:100%}
+.perWinTitle{margin-bottom:auto;justify-content:flex-start;display:block;width:100%;padding-bottom:8px}
+.perTitle{font-size:15px}
+.perWinTitle:hover,.perTitle:hover,.perAnswer:hover,.perLinked:hover{color:var(--green)}
+.perLinked{color:var(--sub);font-size:13px;font-weight:590;min-width:0;max-width:100%;justify-content:flex-start;text-align:left}
+.perLinked span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.perProgress{display:flex;align-items:center;width:100%;gap:13px;font-size:14px}
+.perReflections{margin-top:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.perReflections h3{display:flex;align-items:center;gap:12px}
+.perReflections article:last-child{grid-column:1/-1}
+.perAnswer{display:block;width:100%;padding-top:15px;line-height:1.6;overflow-wrap:anywhere;text-align:left;white-space:pre-wrap}
+.perReflections .topline{align-items:flex-start}
+dialog.perWide{width:min(630px,calc(100% - 32px))}
+.perGoalRows{display:grid;gap:10px}
+.perGoalRows>div{display:grid;grid-template-columns:1.24fr 1fr;gap:10px}
+.perGoalRows>div>*{min-width:0}
+/* Habits */
+.perExample{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:8px}
+.perExample strong{margin-top:10px;font-size:17px;letter-spacing:-.02em}
+.perExample small{color:var(--sub);margin-bottom:13px}
+.perExample .textLink{margin-top:auto;display:inline-flex;align-items:center;gap:7px}
+.perExample:hover{border-color:var(--fill);transform:translateY(-2px)}
+.perCaption{font-size:13px;line-height:1.55;color:var(--sub);margin-top:18px}
+.perSegments{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px;display:inline-flex;gap:3px}
+.perSegments button,.perTimeline thead button{color:var(--sub);padding:7px 15px;border-radius:8px;font-size:14px;font-weight:640}
+.perSegments button:hover,.perTimeline thead button:hover{background:var(--soft)}
+.perSegments button[aria-pressed=true],.perTimeline thead button[aria-pressed=true]{background:var(--tint);color:var(--green)}
+.perHabitTop{flex-wrap:wrap}
+.perWeekSelector{display:flex;gap:8px;align-items:center;font-size:14px}
+.perWeekSelector label{display:flex;align-items:center;flex-direction:row;position:relative;cursor:pointer;color:var(--ink);font-weight:690;gap:9px}
+.perWeekSelector label:hover,.perWeekSelector label:focus-within{color:var(--green)}
+.perWeekSelector label input[type=date]{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%;padding:0}
+.perWeekSelector input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.perWeekSelector button:disabled,.perDots button:disabled{opacity:.3;cursor:default}
+.perWeekSelector button:disabled:hover{background:none}
+.perOverview{display:flex;align-items:center;gap:16px;padding:20px 24px;margin-bottom:17px;background:color-mix(in srgb,var(--tint) 75%,var(--paper));border:1px solid color-mix(in srgb,var(--fill) 19%,var(--paper))}
+.perOverview .perSymbol{width:44px;height:44px;background:var(--paper);color:var(--green)}
+.perOverview strong{display:block;font-size:17px;font-weight:730;letter-spacing:-.025em}
+.perOverview small{display:block;margin-top:3px;color:var(--sub)}
+.perOverview .perProgress{margin-left:auto;width:31%}
+.perOverview .track{height:8px;background:color-mix(in srgb,var(--fill) 18%,var(--paper))}
+.perWeekCard{overflow:auto}
+.perWeekGrid{display:grid;align-items:center;grid-template-columns:minmax(155px,1fr) repeat(7,minmax(38px,7.3%)) 62px 32px;gap:5px;text-align:center;padding:13px 20px;min-width:603px}
+.perWeekGrid .perMark{justify-self:center}
+.perHead{font-size:12px;color:var(--sub);font-weight:590;background:var(--soft)}
+.perHead strong{text-align:left;font-size:14px;margin-left:4px}
+.perHead b{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+.perHead .perDateNow{font-weight:800;color:var(--green)}
+.perDateNow b{color:var(--green)}
+.perWeekRow{border-top:1px solid var(--line);min-height:83px}
+.perWeekTotal{font-size:14px;font-weight:670;white-space:nowrap}
+.perWeekTotal small{display:block;color:var(--green);font-size:11.5px}
+.perHabitName{display:flex;align-items:flex-start;flex-direction:column;gap:4px;min-width:0;text-align:left;padding-left:4px}
+.perHabitName small{color:var(--sub);overflow-wrap:anywhere;display:block;max-width:100%}
+.perHabitName .perLinked{color:var(--green);font-size:12px;gap:5px}
+.perMark{background:var(--soft);border:1px solid var(--line);color:var(--sub);width:34px;height:34px;border-radius:10px}
+.perMark.onPlan{background:var(--tint);border-color:color-mix(in srgb,var(--fill) 38%,var(--paper))}
+.perMark.marked{background:var(--fill);color:#fff;border-color:transparent}
+.perMark.isToday{box-shadow:0 0 0 1px var(--paper),0 0 0 2px var(--fill)}
+button.perMark:hover{border-color:var(--green);box-shadow:0 0 0 2px var(--tint)}
+.perMark .icon{stroke-width:2.6}
+.perLegend{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:9px 22px;margin-top:19px;color:var(--sub);font-size:13px;font-weight:590}
+.perLegend span{display:inline-flex;align-items:center;gap:8px}
+.perLegend .perMark{width:14px;height:14px;display:block;border-radius:4px}
+.perLegend+.perCaption{text-align:center;margin-top:9px}
+.perYearRow{margin-top:15px;padding:18px 22px 22px;min-width:0}
+.perYearCount{color:var(--sub);font-size:13px;margin-left:auto;white-space:nowrap}
+.perYearCount b{font-size:16px;color:var(--ink)}
+.perYearScroll{overflow:auto;margin-top:10px}
+.perYearGrid{display:grid;grid-template-columns:23px repeat(var(--per-cols),minmax(10px,1fr));grid-template-rows:24px repeat(7,minmax(0,1fr));gap:3px;align-items:center;min-width:733px;padding:6px 4px;position:relative}
+.perYearGrid b,.perYearGrid small{font-size:11.5px;font-weight:580;color:var(--sub)}
+.perYearGrid small{line-height:1}
+.perHeat{display:grid;grid-column:2/-1;grid-row:2/-1;align-self:stretch;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(var(--per-cols),minmax(10px,1fr));grid-auto-flow:column;gap:3px}
+.perYearGrid .perMark{width:100%;height:auto;aspect-ratio:1;border-radius:3px;min-width:0}
+.perYearGrid .perMark.isToday{box-shadow:0 0 0 1px var(--green)}
+.perYearGrid .perMark:hover{transform:scale(1.16);box-shadow:0 0 0 1px var(--green)}
+.perYearProgress{display:flex;align-items:center;font-size:12.5px;margin-top:17px;gap:15px}
+.perYearProgress span{color:var(--sub)}
+.perYearProgress strong{font-weight:690}
+.perDays{display:grid;gap:7px;grid-template-columns:repeat(7,1fr)}
+.perDays label{position:relative;cursor:pointer}
+.perDays label input{position:absolute;opacity:0}
+.perDays span{background:var(--soft);border:1px solid var(--line);padding:9px 3px;text-align:center;color:var(--sub);border-radius:9px}
+.perDays input:checked+span{background:var(--tint);border-color:var(--fill);color:var(--green)}
+.perDays input:focus-visible+span{outline:2px solid var(--fill);outline-offset:3px}
+#perGain small{margin-top:7px;display:block}
+/* Balance wheel */
+.perControls{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.perControls label{flex-direction:row;align-items:center;white-space:nowrap;gap:12px;font-size:13px;color:var(--sub)}
+.perControls select{width:auto;min-width:143px;height:38px;font-size:14px;font-weight:650;color:var(--ink)}
+.perControls .textLink{margin-left:auto;white-space:nowrap}
+.perCompare{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;gap:18px}
+.perMainWheel,.perScores{padding:clamp(17px,1.65vw,25px)}
+.perMainWheel{display:flex;align-items:center;flex-direction:column}
+.perMainWheel .topline{width:100%;align-items:center}
+.perMean{display:flex;align-items:flex-end;flex-direction:column}
+.perMean>span{display:flex;align-items:baseline;color:var(--sub);gap:4px;font-size:13px}
+.perMean b{font-size:22px;color:var(--green)}
+.perMean small{font-size:12px;color:var(--sub)}
+.perWheel{display:block;width:100%;max-width:570px;height:auto;margin:auto 0;--per-grid:color-mix(in srgb,var(--sub) 12%,var(--line))}
+.perSector{cursor:crosshair;fill:transparent}
+.perSector:hover{fill:var(--fill);fill-opacity:.24}
+.perAxis{cursor:pointer}
+.perAxis:hover text{fill:var(--green)}
+.perSample{width:22px;border-top:3px solid var(--fill);border-radius:1px}
+.perSample.prev{border-top:3px dashed #da9a45}
+.perMainWheel .perLegend{margin-top:5px}
+.perMainWheel .perCaption{text-align:center;max-width:410px;font-size:12.5px}
+.perScores{display:flex;flex-direction:column;gap:15px;justify-content:space-between}
+.perScoreRow{display:flex;flex-direction:column;gap:6px}
+.perScoreRow .topline b{font-size:13.5px;display:flex;align-items:center;gap:8px;font-weight:670;overflow-wrap:anywhere}
+.perScoreRow .topline small{font-size:12px;white-space:nowrap}
+.perPositive{color:var(--green)}
+.perDots{display:grid;gap:4px;grid-template-columns:repeat(10,minmax(0,1fr)) 20px}
+.perDots button{background:var(--soft);color:var(--sub);padding:6px 0;font-size:12px;font-weight:650;border-radius:7px;line-height:1.1;min-height:27px}
+.perDots button.perFull{background:color-mix(in srgb,var(--per-color) 20%,var(--paper));color:var(--ink)}
+.perDots button[aria-pressed=true]{background:color-mix(in srgb,var(--per-color) 72%,#142c20);color:white}
+.perDots button:last-child{background:none}
+.perDots button:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--per-color)}
+.perTimeline{padding:9px 14px;overflow:auto}
+.perTimeline table{border-collapse:collapse;font-size:13.5px;width:100%;text-align:left;min-width:620px}
+.perTimeline th,.perTimeline td{padding:7px 6px;font-weight:610;min-width:92px;text-align:center}
+.perTimeline tbody th,.perTimeline thead th:first-child{text-align:left;padding-left:12px}
+.perTimeline tbody th{width:23%;overflow-wrap:anywhere}
+.perTimeline th .dot{margin-right:9px}
+.perTimeline tr+tr,.perTimeline thead+tbody{border-top:1px solid var(--line)}
+.perTimeline td button{padding:7px 5px;width:100%;border-radius:7px;background:color-mix(in srgb,var(--per-color) var(--per-alpha),var(--paper));font-weight:650}
+.perTimeline td button:hover{box-shadow:inset 0 0 0 1px var(--per-color)}
+.perTimeline thead button{padding:6px;font-size:13px}
+.perBulk{display:grid;gap:13px 18px;grid-template-columns:1fr 1fr}
+.perBulk label{overflow-wrap:anywhere}
+@media(max-width:1240px){
+  .perControls label{flex-direction:column;align-items:flex-start;gap:5px}
+  .perControls .textLink{align-self:flex-end;height:38px}
+  .perScores{gap:11px}
+  .perCompare{gap:14px}
+}
+@media(max-width:1070px){
+  .perWeekGrid{grid-template-columns:minmax(136px,1fr) repeat(7,minmax(37px,7.85%)) 54px 27px;gap:4px;padding-inline:12px}
+  .perWheel{margin:14px 0}
+  .perMainWheel .perCaption{font-size:12px}
+  .perMainWheel{justify-content:center}
+  .perMainWheel .topline{margin-bottom:auto}
+  .perMainWheel .perLegend{margin-top:auto}
+  .perDots{gap:3px}
+  .perReflections h3{font-size:16px}
+}
+@media(max-width:770px), (min-width:961px) and (max-width:1020px){
+  .perCompare{grid-template-columns:1fr}
+  .perWheel{max-width:480px}
+  .perScores{display:grid;grid-template-columns:1fr 1fr;gap:16px 21px}
+}
+@media(max-width:700px){
+  .perBanner>div{max-width:49%}
+  .perWins,.perReflections,.perScores{grid-template-columns:1fr}
+  .perGoalRows>div{grid-template-columns:1fr}
+  .perControls{flex-wrap:wrap;gap:12px}
+  .perControls .textLink{margin-left:0}
+  .perWin{min-height:140px}
+  .perOverview{padding:14px;gap:9px}
+  .perOverview .perSymbol{display:none}
+  .perOverview .perProgress{margin-left:auto;min-width:52px}
+  .perWeekSelector{gap:3px}
+  .perWeekSelector label{font-size:13px}
+  .perWeekGrid{min-width:592px}
+}
+@media(max-width:535px){
+  .perBanner>div{padding:0 8px;max-width:100%;text-align:center}
+  .perBanner .perEyebrow,.perBanner h2{justify-content:center}
+  .perBanner h2{font-size:19px}
+  .perBanner .perEyebrow{margin-bottom:6px;font-size:11px}
+  .perBanner .textLink{margin-top:8px}
+  .perControls select{min-width:122px;font-size:13px}
+  .perControls label{font-size:12px}
+  .perMainWheel .topline h3{font-size:16px}
+  .perYearRow{padding-inline:13px}
+  .perScores{gap:14px}
+}

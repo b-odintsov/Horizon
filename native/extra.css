@@ -1,0 +1,13 @@
+html,body{height:100%}html{background:#fafbf9}body{overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none}
+input,textarea,.noteText,.focus p,.logItem small{user-select:text;-webkit-user-select:text}
+.fileError{max-width:530px;margin:12vh auto 0;padding:28px}
+.fileError p{font-size:15px;margin-top:16px;line-height:1.55;user-select:text;-webkit-user-select:text}
+#notice:not(:empty){position:sticky;top:8px;z-index:5}
+.fileBox{display:flex;align-items:center;gap:12px;padding:13px;border-radius:12px;background:#eef5ef;color:#224936;margin-bottom:22px}
+.fileBox>div{flex:1}
+.fileBox b,.fileBox small{display:block}
+.fileBox small{font-size:12px;color:#51665a;margin-top:3px}
+#modal .fileBox .textLink{font-size:12px}
+.backupRow{display:flex;flex-wrap:wrap;gap:11px 22px;margin-top:19px}
+.backupRow .textLink{font-size:13px;margin:0}

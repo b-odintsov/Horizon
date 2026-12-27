@@ -1,0 +1,18 @@
+{
+  "name": "gorizont",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Горизонт — локальный планировщик года для macOS",
+  "scripts": {
+    "build": "zsh scripts/build.sh",
+    "build:universal": "zsh scripts/build.sh universal",
+    "test": "node tests/planning.cjs && node tests/personal.cjs && zsh scripts/test-storage.sh",
+    "test:ui": "zsh scripts/test-ui.sh"
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0"
+  }
+}
